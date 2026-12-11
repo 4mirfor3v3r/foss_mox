@@ -5,3 +5,6 @@ modules/Vps/vendor/
 modules/Vps/Api/vendor/
 *.phar
 .DS_Store
+*.sql
+*.sql
+!database/schema.sql
