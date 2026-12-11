@@ -1,0 +1,7 @@
+.env
+config.php
+vendor/
+modules/Vps/vendor/
+modules/Vps/Api/vendor/
+*.phar
+.DS_Store

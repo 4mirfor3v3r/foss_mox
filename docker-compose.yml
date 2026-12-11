@@ -1,0 +1,37 @@
+services:
+  mariadb:
+    image: mariadb:lts
+    container_name: fossbilling-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASS}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS}
+    volumes:
+      - db_data:/var/lib/mysql
+
+  fossbilling:
+    image: fossbilling/fossbilling:latest
+    container_name: fossbilling-app
+    restart: unless-stopped
+    depends_on:
+      - mariadb
+    ports:
+      - "8080:80"
+    volumes:
+      - fb_data:/var/www/html
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: fossbilling-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    depends_on:
+      - fossbilling
+
+volumes:
+  db_data:
+  fb_data:
